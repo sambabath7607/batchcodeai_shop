@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}<title>Mon panier - MaBoutique</title>{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-shopping-cart"></i> Mon Panier</h1>
+        <p>Récapitulatif de vos articles</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="cart-toolbar">
+            <h2>Contenu de votre panier</h2>
+            <a href="{% url 'home' %}" class="btn btn-outline btn-add">
+                <i class="fas fa-plus"></i> Ajouter un autre article
+            </a>
+        </div>
+
+        {% if panier %}
+            <div class="cart-table-wrap">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Prix</th>
+                            <th>Quantité</th>
+                            <th>Sous-total</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for id, value in panier.items %}
+                            <tr>
+                                <td class="cart-name">
+                                    <i class="fas fa-box cart-icon"></i>
+                                    <strong>{{ value.name }}</strong>
+                                </td>
+                                <td class="cart-price">{{ value.prix }} $</td>
+                                <td class="cart-qty">
+                                    <form action="{% url 'modifier_quantite_product' pk=id %}" method="post" class="qty-form">
+                                        {% csrf_token %}
+                                        <div class="qty-controls">
+                                            <button type="submit" name="moins" value="moins" class="qty-btn" aria-label="Diminuer">−</button>
+                                            <span class="qty-value">{{ value.quantite }}</span>
+                                            <button type="submit" name="plus" value="plus" class="qty-btn" aria-label="Augmenter">+</button>
+                                        </div>
+                                    </form>
+                                </td>
+                                <td class="cart-subtotal">{{ value.prix }} $</td>
+                                <td class="cart-actions">
+                                    <a href="{% url 'suprimer_product_panier' pk=id %}" class="btn btn-sm btn-danger-ghost">
+                                        <i class="fas fa-trash-alt"></i> Supprimer
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-total">
+                    <span>Total de produits</span>
+                    <strong>{{ total }}</strong>
+                </div>
+                <div class="summary-amount">
+                    <span>Montant à payer</span>
+                    <strong>{{ montant_a_payer }} $</strong>
+                </div>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>Votre panier est vide</h3>
+                <p>Parcourez notre boutique et ajoutez des articles à votre panier.</p>
+                <a href="{% url 'home' %}" class="btn btn-primary" style="margin-top: 1.2rem;">
+                    <i class="fas fa-store"></i> Aller à la boutique
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

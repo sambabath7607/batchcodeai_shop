@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-tachometer-alt"></i> Tableau de bord</h1>
+            <p>Bienvenue {{ user.username }}, voici un aperçu de votre boutique.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="crud-toolbar">
+                <h2>Vos statistiques</h2>
+                <div class="crud-actions">
+                    <a href="{% url 'create' %}" class="btn btn-success"><i class="fas fa-plus"></i> Ajouter un produit</a>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card stat-card-total">
+                    <div class="stat-icon"><i class="fas fa-box-open"></i></div>
+                    <div>
+                        <strong>{{ total_products }}</strong>
+                        <span>Produits au total</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-card-stock">
+                    <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div>
+                        <strong>{{ out_of_stock }}</strong>
+                        <span>En rupture de stock</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-card-categories">
+                    <div class="stat-icon"><i class="fas fa-tags"></i></div>
+                    <div>
+                        <strong>{{ categories_count|length }}</strong>
+                        <span>Catégories</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-columns">
+                <div class="dashboard-panel">
+                    <h3><i class="fas fa-clock"></i> Produits récents</h3>
+                    {% if recent_products %}
+                        <ul class="recent-list">
+                            {% for product in recent_products %}
+                                <li>
+                                    <div class="recent-item">
+                                        <div class="recent-name">
+                                            {% if product.img %}
+                                                <img src="{{ product.img.url }}" alt="{{ product.name }}" class="recent-thumb">
+                                            {% else %}
+                                                <span class="recent-placeholder"><i class="fas fa-box"></i></span>
+                                            {% endif %}
+                                            <div>
+                                                <strong>{{ product.name }}</strong>
+                                                <span class="recent-date">{{ product.date|date:"d/m/Y" }}</span>
+                                            </div>
+                                        </div>
+                                        <a href="{% url 'detail' product.pk %}" class="btn btn-info btn-sm"><i class="fas fa-eye"></i></a>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <div class="empty-state">
+                            <i class="fas fa-clock"></i>
+                            <h3>Aucun produit récent</h3>
+                            <p>Vos derniers produits apparaîtront ici.</p>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="dashboard-panel">
+                    <h3><i class="fas fa-chart-pie"></i> Produits par catégorie</h3>
+                    {% if categories_count %}
+                        <ul class="category-list">
+                            {% for cat in categories_count %}
+                                <li>
+                                    <span class="category-name">{{ cat.categorie }}</span>
+                                    <div class="category-bar">
+                                        <div class="category-fill" style="width: {{ cat.percent }}%"></div>
+                                    </div>
+                                    <span class="category-total">{{ cat.total }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <div class="empty-state">
+                            <i class="fas fa-chart-pie"></i>
+                            <h3>Aucune catégorie</h3>
+                            <p>Ajoutez des produits pour voir les catégories.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}

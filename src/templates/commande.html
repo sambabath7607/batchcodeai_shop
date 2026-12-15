@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}<title>Confirmation de commande - MaBoutique</title>{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-check-circle"></i> Confirmation de commande</h1>
+        <p>Merci {{ user.username }}, votre commande a bien été enregistrée</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="commande-container">
+
+        {% for ele in commande_items %}
+            <div class="commande-item">
+                <div class="commande-image">
+                    {% if ele.product.img %}
+                        <img src="{{ ele.product.img.url }}" alt="{{ ele.product.name }}">
+                    {% else %}
+                        <i class="fas fa-box" style="font-size: 3rem; color: #b8860b;"></i>
+                    {% endif %}
+                </div>
+                <div class="commande-info">
+                    <h3>{{ ele.product.name }}</h3>
+                    <p><strong>Prix unitaire :</strong> {{ ele.price }} $</p>
+                    <p><strong>Quantité :</strong> {{ ele.quantite }}</p>
+                    <p><strong>Sous-total :</strong> {{ ele.quantite }} x {{ ele.price }} $</p>
+                </div>
+            </div>
+        {% empty %}
+            <div class="commande-vide">
+                <p>Aucun article dans cette commande.</p>
+                <a href="{% url 'liste' %}" class="btn btn-outline" style="margin-top: 1.2rem;">
+                    <i class="fas fa-list"></i> Voir la liste des articles
+                </a>
+            </div>
+        {% endfor %}
+         <h1>Récapitulatif de la commande</h1>
+
+        <div class="commande-summary">
+            <p><strong>Statut :</strong> {{ commande.statut }}</p>
+            <p><strong>Passée le :</strong> {{ commande.created_at|date:"d/m/Y H:i" }}</p>
+            <p><strong>Total à payer :</strong> {{ commande.total }} $</p>
+        </div>
+
+
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="{% url 'home' %}" class="btn btn-outline">
+                <i class="fas fa-store"></i> Retour à la boutique
+            </a>
+            <a href="{% url 'liste' %}" class="btn btn-outline">
+                <i class="fas fa-list"></i> Retour à la liste des articles
+            </a>
+            <a href="{% url 'afficher_panier_db' %}" class="btn btn-primary">
+                <i class="fas fa-shopping-cart"></i> Voir le panier
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+    {% block title %}
+        {{ object.name }} - MaBoutique
+    {% endblock %}
+{% block content %}
+    <section class="page-header">
+        <div class="container">
+            <h1>Détail du produit</h1>
+            <p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         {{ object.name }}</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="detail-card">
+                <div class="detail-image">
+                    {% if object.img %}
+                        <img src="{{ object.img.url }}" alt="{{ object.name }}">
+                    {% else %}
+                        <i class="fas fa-box-open" style="font-size: 5rem; color: var(--gray);"></i>
+                    {% endif %}
+                </div>
+                <div class="detail-body">
+                    <h1>{{ object.name }}</h1>
+                    <p class="detail-content">{{ object.content }}</p>
+                    <div class="detail-price">{{ object.price }} €</div>
+                    <div class="detail-meta">
+                        <p>Référence : #{{ object.pk }}</p>
+                        <p>Catégorie : {{ object.categorie }}</p>
+                        <p>Stock : {{ object.stock }} unités</p>
+                        <p>Ajouté le : {{ object.date }}</p>
+                    </div>
+                    <div class="detail-actions">
+
+                        <a href="{% url 'home' %}" class="btn btn-back"><i class="fas fa-arrow-left"></i> Retour à la liste</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+{% endblock %}

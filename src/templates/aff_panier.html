@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}<title>Mon panier - MaBoutique</title>{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-shopping-cart"></i> Mon Panier basse sur model </h1>
+        <p>Récapitulatif de vos articles</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="cart-toolbar">
+            <h2>Contenu de votre panier</h2>
+            <a href="{% url 'home' %}" class="btn btn-outline btn-add">
+                <i class="fas fa-plus"></i> Ajouter un autre article
+            </a>
+        </div>
+
+        {% if panier %}
+            <div class="cart-table-wrap">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Prix</th>
+                            <th>Quantité</th>
+                            <th>Mod_quantite</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <body>
+                        {% for ele in panier_product %}
+                            <tr>
+                                <td class="cart-name">
+                                    <span class="cart-product">
+                                        {% if ele.product.img %}
+                                            <img src="{{ ele.product.img.url }}" alt="{{ ele.product.name }}" style="width: 10px; height: 10px; object-fit: cover; border-radius: 3px; flex-shrink: 0;">
+                                        {% else %}
+                                            <i class="fas fa-box cart-icon"></i>
+                                        {% endif %}
+                                        <strong>{{ ele.product.name }}</strong>
+                                    </span>
+                                </td>
+                                <td class="cart-price">{{ ele.product.price}} $</td>
+
+                                <td class="cart-subtotal">{{ ele.quantite }} </td>
+                                <td>
+                                    <form action="{% url 'mod_product' pk=ele.product.pk %}" method="post" class="qty-form">
+                                        {% csrf_token %}
+                                        <div class="qty-controls">
+                                            <button type="submit" name="moins" value="moins" class="qty-btn" aria-label="Diminuer">−</button>
+                                            <span class="qty-value"></span>
+                                            <button type="submit" name="plus" value="plus" class="qty-btn" aria-label="Augmenter">+</button>
+                                        </div>
+                                    </form>
+                                </td>
+
+
+                                <td class="cart-subtotal">
+                                    <a href="{% url 'sup_product' pk=ele.pk %}">suprimer</a>
+                                </td>
+
+
+                            </tr>
+                        {% endfor %}
+                    </body>
+                </table>
+
+            </div>
+
+
+                <div class="cart-summary">
+                    <a href="{%  url 'commande' %}" style=" font-size : 25px; color : white ; padding : 25px ;  background : #753"> Commander </a>
+                    </div>
+
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>Votre panier est vide</h3>
+                <p>Parcourez notre boutique et ajoutez des articles à votre panier.</p>
+                <a href="{% url 'home' %}" class="btn btn-primary" style="margin-top: 1.2rem;">
+                    <i class="fas fa-store"></i> Aller à la boutique
+                </a>
+            </div>
+
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

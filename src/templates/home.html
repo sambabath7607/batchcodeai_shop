@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+ {% block content%}
+
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Bienvenue chez MaBoutique</h1>
+                <p>Découvrez une sélection de produits de qualité, livrés rapidement à votre porte. Satisfait ou remboursé.</p>
+                <div>
+                    {% if not user.is_authenticated %}
+                        <a href="{% url 'login'%}" class="btn btn-primary">Connecter pour voir la boutique</a>
+                    {% else %}
+                        <a href=" {% url 'liste'%}" class="btn btn-primary">Vous êtes connecté explorez la boutique</a>
+                    {%endif%}
+                    <a href="{% url 'a_propos' %}" class="btn btn-outline">En savoir plus</a>
+                </div>
+                <div class="hero-badges">
+                    <div>
+                        <strong>+500</strong>
+                        <span>Produits</span>
+                    </div>
+                    <div>
+                        <strong>+10K</strong>
+                        <span>Clients</span>
+                    </div>
+                    <div>
+                        <strong>4.8/5</strong>
+                        <span>Note moyenne</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image">
+                    <i class="fas fa-box-open"></i>
+                    <h3>Nouvelle collection</h3>
+                    <p>Découvrez nos dernières nouveautés avec -20% sur la première commande.</p>
+                    <a href="#" class="btn btn-small">Profiter de l'offre</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!--/--------------------------------------------------------------------------------------------------------------/-->
+
+
+    <section class="section">
+        <div class="container">
+            <div class="crud-toolbar">
+                <h2>Liste des produits</h2>
+
+            </div>
+
+            <form method="get" action="{% url 'liste' %}" class="search-bar">
+                <input type="text" name="q" value="{{ categorie_rechercher }}" placeholder="Rechercher un produit par catégorie..." class="search-input">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Rechercher</button>
+            </form>
+            <br>
+
+            {% if listeProducts %}
+                <div class="products-grid">
+                    {% for p in listeProducts %}
+                        <div class="product-card">
+                            {% if p.img %}
+                                <img src="{{ p.img.url }}" alt="{{ p.name }}" class="crud-img">
+                            {% else %}
+                                <div class="product-image"><i class="fas fa-box"></i></div>
+                            {% endif %}
+                            <div class="product-info">
+                                <h3>{{ p.name }}</h3>
+                                <p>{{ p.content|truncatechars:60 }}</p>
+                                <p class="product-meta">Catégorie : {{ p.categorie }} — Stock : {{ p.stock }}</p>
+                                <div class="product-footer">
+                                    <span class="price">{{ p.price }} $</span>
+
+                                    <div class="crud-actions">
+                                        <a href="{% url 'detail' p.pk %}" class="btn btn-info btn-sm"><i class="fas fa-eye"></i></a>
+                                    </div>
+                                    <div class="crud-actions">
+                                        <a href="{% url 'ajouter_panier' p.pk %}">Ajouter au <i class="fas fa-shopping-cart"></i></a>
+                                        {% if user.is_authenticated %}
+                                        <a href="{% url 'ajouter_panier_db' pk=p.pk %}">Ajouter_db au <i class="fas fa-shopping-cart"></i></a>
+                                        {% endif %}
+                                    </div>
+
+
+
+                                </div>
+                                <div class="rating">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                        <span class="rating-value">(128)</span>
+                                    </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-box-open"></i>
+                    <h3>Aucun produit disponible</h3>
+                    <p>Ajoutez votre premier produit dès maintenant.</p>
+                    <br>
+                    <a href="{% url 'create' %}" class="btn btn-primary">Ajouter un produit</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+<!--/-------------------------------------------------------------------------------------------------------------/-->
+
+<section class="features">
+        <div class="container features-grid">
+            <div class="feature">
+                <i class="fas fa-truck"></i>
+                <h3>Livraison rapide</h3>
+                <p>Expédition sous 24h et suivi de commande en temps réel.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Paiement sécurisé</h3>
+                <p>Transactions chiffrées et protégées pour votre tranquillité.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-headset"></i>
+                <h3>Support 24/7</h3>
+                <p>Notre équipe est disponible à tout moment pour vous aider.</p>
+            </div>
+        </div>
+    </section>
+
+
+<!--/-------------------------------------------------------------------------------------------------------------/-->
+
+
+
+    <section class="cta-banner">
+        <div class="container">
+            <h2>Une question ? Besoin d'aide ?</h2>
+            <p>Notre équipe est disponible 24h/24 et 7j/7 pour répondre à toutes vos demandes.</p>
+            <a href="{% url 'contact' %}" class="btn">Contactez-nous</a>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <h2>Restez informé</h2>
+            <p>Inscrivez-vous pour recevoir nos offres exclusives et nouveautés.</p>
+            <form class="newsletter-form" action="#" method="post">
+                <input type="email" name="email" placeholder="Votre adresse e-mail" required>
+                <button type="submit" class="btn btn-primary">S'inscrire</button>
+            </form>
+        </div>
+    </section>
+
+
+{% endblock %}
+ {% block js %}
+    <button class="scroll-top" id="scrollTop" title="Retour en haut">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        const scrollTopBtn = document.getElementById('scrollTop');
+        scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+{% endblock %}
+

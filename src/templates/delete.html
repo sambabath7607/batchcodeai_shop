@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supprimer {{ object.name }} - MaBoutique</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="delete-page">
+
+    <div class="delete-card">
+        <i class="fas fa-exclamation-triangle"></i>
+        <h2>Confirmer la suppression</h2>
+        <p>Êtes-vous sûr de vouloir supprimer</p>
+        <p><strong style="color: var(--primary); font-size: 1.1rem;">« {{ object.name }} »</strong></p>
+        <p class="warning">Cette action est irréversible.</p>
+
+        {% if object.img %}
+            <img src="{{ object.img.url }}" alt="{{ object.name }}" style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+        {% else %}
+            <div style="font-size: 3rem; color: var(--gray); margin-bottom: 1rem;"><i class="fas fa-box-open"></i></div>
+        {% endif %}
+
+        <form action="" method="post">
+            {% csrf_token %}
+            <div class="delete-actions">
+                <button type="submit" class="btn btn-danger"><i class="fas fa-trash"></i> Supprimer</button>
+                <a href="{% url 'detail' object.pk %}" class="btn btn-back"><i class="fas fa-arrow-left"></i> Annuler</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
